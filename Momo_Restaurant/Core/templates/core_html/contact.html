@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+Contact
+{% endblock title %}
+{% block content %}
+<div class="about_section layout_padding">
+   <div class="container">
+      <div class="row">
+         <div class="col-md-6">
+
+    <!-- Text Section -->
+    <div class="mb-4">
+        <div class="about_taital_main">
+            <h2 class="about_taital">Why Customers Love Us?</h2>
+
+            <p class="about_text">
+                We serve up authentic momos bursting with flavor, made with fresh ingredients and
+                traditional recipes. We offer a warm and welcoming atmosphere, perfect for enjoying a 
+                delicious and satisfying meal. Whether you're a momo connoisseur or just discovering 
+                their magic, we're sure you'll love our taste of Nepal.
+            </p>
+
+            <!-- Centered Button -->
+            <div class="read_bt text-center mt-3">
+               <a href="#" class="readmore-btn">READ MORE</a>
+            </div>
+
+            <div class="text-center mt-3">
+               <img src="{% static 'images/service.png' %}" 
+                     class="img-fluid rounded shadow-sm" 
+                     alt="About Momos">
+            </div>
+
+    </div>
+   </div>
+</div>
+
+         <div class="col-md-6">
+            <form method="POST" action="{% url 'getintouch' %}#contact" id="contactform">
+                  {% csrf_token %}
+                   <h2 class="about_taital text-center">Get In Touch</h2>
+                  <div class="form-container">
+                     <div class="form">
+                        <input required="" placeholder="Name" type="text" class="input" name="name">
+                        <input required="" placeholder="Email" type="email" class="input" name="email">
+                        <input required="" placeholder="Phone Number" type="tel" id="phone" class="input" name="phone">
+                        <span id="error_msg" style="color: red; display:none">Invalid Phone Number</span>
+                        <textarea required="" placeholder="Say Hello" rows="10" cols="30" id="message" name="msg"
+                           class="textarea"></textarea>
+                        <div class="button-container">
+                           <input type="submit" value="SEND" class="send-button">
+                        </div>
+                     </div>
+                  </div>
+               </form>
+         </div>
+
+      </div>
+   </div>
+</div>
+
+{% endblock content %}

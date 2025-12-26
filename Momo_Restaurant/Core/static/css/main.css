@@ -1,0 +1,217 @@
+/* --------------------------------------------- */
+/* NAVBAR STYLE (LIGHTER CHARCOAL) */
+/* --------------------------------------------- */
+.navbar {
+    background-color: #faf6f0 !important;
+}
+
+.navbar .nav-link {
+    color: #0e0e0f !important;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.navbar .nav-link:hover {
+    color: #f76d37 !important;
+    text-shadow: 0 0 8px rgba(247, 109, 55, 0.6);
+}
+
+.navbar-brand span {
+    color: #f76d37;
+}
+
+/* --------------------------------------------- */
+/* BUTTON RESET */
+/* --------------------------------------------- */
+button {
+  all: unset;
+}
+
+.button {
+  position: relative;
+  display: inline-flex;
+  height: 3.3rem;
+  align-items: center;
+  border-radius: 9999px;
+  padding-left: 1.8rem;
+  padding-right: 1.8rem;
+  font-family: Segoe UI;
+  font-size: 1.15rem;
+  font-weight: 650;
+  color: #ffffff;
+  letter-spacing: -0.04em;
+  cursor: pointer;
+}
+
+/* Button base */
+.button-item {
+  background-color: transparent;
+}
+
+/* Base background wrapper */
+.button-bg {
+  overflow: hidden;
+  border-radius: 2rem;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  transform: scale(1);
+  transition: transform 1.8s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Animated hover layers */
+.button-bg-layers {
+  position: absolute;
+  left: 50%;
+  top: -60%;
+  transform: translateX(-50%);
+  width: max(200%, 10rem);
+  aspect-ratio: 1/1;
+}
+
+.button-bg-layer {
+  border-radius: 50%;
+  position: absolute;
+  inset: 0;
+  transform: scale(0);
+}
+
+/* Layer colors (soft pastel for better UI) */
+.button-bg-layer.-purple { background-color: rgba(163, 116, 255, 0.5); }
+.button-bg-layer.-turquoise { background-color: rgba(23, 241, 209, 0.5); }
+.button-bg-layer.-yellow { background-color: rgba(255, 208, 116, 0.5); }
+
+/* Text animation */
+.button-inner-static,
+.button-inner-hover {
+  display: block;
+  pointer-events: none;
+  transition: 0.6s;
+}
+
+.button-inner {
+  position: relative;
+}
+
+.button-inner-hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(70%);
+}
+
+/* Hover animations */
+.button:hover .button-inner-static {
+  opacity: 0;
+  transform: translateY(-60%);
+}
+
+.button:hover .button-inner-hover {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.button:hover .button-bg-layer {
+  transform: scale(1);
+  transition: transform 1.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.button:hover .button-bg-layer-2 { transition-delay: .1s; }
+.button:hover .button-bg-layer-3 { transition-delay: .2s; }
+
+/* --------------------------------------------- */
+/* UNIQUE BUTTON COLORS (Improved shades) */
+/* --------------------------------------------- */
+
+/* LOGIN + LOGOUT (Fresh Warm Orange) */
+.btn-login .button-bg,
+.btn-logout .button-bg {
+  background-color:#ff7d4d;
+  border-color:#ff7d4d;
+}
+
+/* REGISTER (Cleaner Blue) */
+.btn-register .button-bg {
+  background-color:#2b7cff;
+  border-color:#2b7cff;
+}
+
+/* CONTACT (Bright Green) */
+.btn-contact .button-bg {
+  background-color:#35b653;
+  border-color:#35b653;
+}
+
+/* --------------------------------------------- */
+/* FOOTER */
+/* --------------------------------------------- */
+
+/* --------------------------------------------- */
+/* FOOTER SECTION (Soft Warm Background) */
+/* --------------------------------------------- */
+
+.footer_section {
+    background-color: #faf6f0 !important; /* Match navbar */
+    color: #1d1d1f; /* Dark text for readability */
+}
+
+/* Footer Titles */
+.footer_section h3 {
+    color: #f76d37; /* Orange highlight */
+    font-weight: 600;
+}
+
+/* Links inside footer */
+.footer_menu a,
+.footer_section a {
+    color: #1d1d1f; /* Dark gray text */
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+/* Hover Effect */
+.footer_section a:hover {
+    color: #f76d37; /* Orange hover */
+    text-shadow: 0 0 4px rgba(247, 109, 55, 0.3);
+}
+
+/* Copyright Bar */
+.copyright_section {
+    background-color: #faf6f0 !important; /* Deep charcoal */
+    color: #10100f !important;
+}
+
+.copyright_section a {
+    color: #f76d37 !important;
+}
+
+.nav-link {
+    color: #1d1d1f !important;  /* default dark */
+    font-weight: 500;
+}
+
+.nav-link.active-link {
+    color: #f76d37 !important;  /* highlighted orange */
+    font-weight: 700;
+}
+
+.testimonial_box {
+    background: #fff;
+    border-radius: 12px;
+}
+
+.testimonial-img {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.testimonial-text {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.6;
+}
+
+

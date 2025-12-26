@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log In | MoMo Restaurant</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+
+    <!-- Alertify -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs/build/css/alertify.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/login.css' %}">
+</head>
+
+<body>
+
+<div class="auth-bg"></div>
+
+<!-- Logo -->
+<div class="logo">
+    <img src="{% static 'images/logo1.png' %}" alt="MoMo Restaurant">
+</div>
+
+<div class="container">
+    <div class="row min-vh-100 align-items-center">
+
+        <!-- LEFT -->
+        <div class="col-lg-6 d-none d-lg-block text-center">
+            <h2 class="welcome-text">Welcome Back 👋</h2>
+            <p class="welcome-sub">Taste authentic Nepali flavors again</p>
+        </div>
+
+        <!-- RIGHT -->
+        <div class="col-lg-6 d-flex justify-content-center">
+            <div class="auth-card">
+
+                <a href="{% url 'home' %}" class="close-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </a>
+
+                <h4 class="text-center mb-4">Login to Your Account</h4>
+
+                <form method="POST" action="{% url 'log_in' %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ next }}">
+
+                    <div class="input-group-custom">
+                        <i class="fa-solid fa-user"></i>
+                        <input type="text" name="username" placeholder="Username" required>
+                    </div>
+
+                    <div class="input-group-custom">
+                        <i class="fa-solid fa-lock"></i>
+                        <input type="password" name="password" id="password" placeholder="Password" required>
+                        <span class="toggle-eye" id="togglePassword">
+                            <i class="fa-solid fa-eye"></i>
+                        </span>
+                    </div>
+
+                    <div class="form-options">
+                        <label>
+                            <input type="checkbox"> Remember me
+                        </label>
+                        <a href="{% url 'password_reset' %}">Forgot password?</a>
+                    </div>
+
+                    <button type="submit" class="btn-auth">Log In</button>
+                </form>
+
+                <div class="divider"><span>OR</span></div>
+
+                <div class="social-login">
+                    <a href="{% url 'social:begin' 'google-oauth2' %}" class="google">
+                        <i class="fab fa-google"></i>
+                    </a>
+                    <a href="{% url 'social:begin' 'github' %}" class="github">
+                        <i class="fab fa-github"></i>
+                    </a>
+                </div>
+
+                <p class="text-center mt-4 small">
+                    Don’t have an account?
+                    <a href="{% url 'register' %}">Register</a>
+                </p>
+
+                <p class="footer-text">© 2025 MoMo Restaurant</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="//cdn.jsdelivr.net/npm/alertifyjs/build/alertify.min.js"></script>
+
+<script>
+    // Alert messages
+    alertify.set('notifier', 'position', 'top-center');
+    {% for message in messages %}
+        alertify.error("{{ message|escapejs }}");
+    {% endfor %}
+
+    // Toggle password
+    const togglePassword = document.getElementById("togglePassword");
+    const passwordInput = document.getElementById("password");
+
+    togglePassword.addEventListener("click", function () {
+        const isPassword = passwordInput.type === "password";
+        passwordInput.type = isPassword ? "text" : "password";
+        this.innerHTML = isPassword
+            ? '<i class="fa-solid fa-eye-slash"></i>'
+            : '<i class="fa-solid fa-eye"></i>';
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+Home
+{% endblock title %}
+
+{% block content %}
+
+<!-- ================= BANNER SECTION ================= -->
+<div class="banner_section layout_padding unique-banner">
+   <div class="container">
+      <div id="main_slider" class="carousel slide" data-ride="carousel">
+         <div class="carousel-inner">
+
+            <div class="carousel-item active">
+               <div class="row align-items-center">
+
+                  <div class="col-sm-6">
+                     <div class="banner-image-wrapper" data-aos="zoom-in" data-aos-duration="1500">
+                        <img src="{% static 'images/service_momo.jpg' %}" class="img-fluid banner-image" alt="momo">
+                     </div>
+                  </div>
+
+                  <div class="col-sm-6">
+                     <div class="banner_title">
+                        <h1 class="banner-heading" data-aos="fade-up">
+                           <span class="highlight">MoMo</span> Restaurant
+                        </h1>
+
+                        <h2 class="banner-sub" data-aos="fade-up" data-aos-delay="200">
+                           The Best<br> Momo Experience
+                        </h2>
+
+                        <p class="banner-text" data-aos="fade-up" data-aos-delay="400">
+                           We at <span class="highlight">MOMOS</span> bring you authentic Nepali flavor—freshly
+                           crafted with traditional recipes and high-quality ingredients.
+                        </p>
+
+                        <div class="learnmore_bt text-center" data-aos="fade-right" data-aos-delay="600">
+                           <a href="{% url 'menu' %}">Explore Menu</a>
+                        </div>
+                     </div>
+                  </div>
+
+               </div>
+            </div>
+
+         </div>
+      </div>
+   </div>
+</div>
+
+<!-- ================= ABOUT + CONTACT ================= -->
+<div class="about_section layout_padding">
+   <div class="container">
+      <div class="row">
+
+         <div class="col-md-6">
+            <div class="about_taital_main">
+               <h2 class="about_taital">Why Customers Love Us?</h2>
+               <p class="about_text">
+                  We serve up authentic momos bursting with flavor, made with fresh ingredients and
+                  traditional recipes.
+               </p>
+
+               <div class="read_bt text-center mt-3">
+                  <a href="{% url 'about' %}" class="readmore-btn">READ MORE</a>
+               </div>
+
+               <div class="text-center mt-3">
+                  <img src="{% static 'images/service_momo.jpg' %}"
+                       class="img-fluid rounded shadow-sm"
+                       alt="About Momos">
+               </div>
+            </div>
+         </div>
+
+         <div class="col-md-6">
+            <form method="POST" action="{% url 'getintouch' %}#contact">
+               {% csrf_token %}
+               <h2 class="about_taital text-center">Get In Touch</h2>
+
+               <input required placeholder="Name" type="text" class="input" name="name">
+               <input required placeholder="Email" type="email" class="input" name="email">
+               <input required placeholder="Phone Number" type="tel" class="input" name="phone">
+
+               <textarea required placeholder="Say Hello" rows="6" class="textarea" name="msg"></textarea>
+
+               <div class="button-container">
+                  <input type="submit" value="SEND" class="send-button">
+               </div>
+            </form>
+         </div>
+
+      </div>
+   </div>
+</div>
+
+<!-- ================= SERVICES ================= -->
+<div class="services_section layout_padding">
+   <div class="container">
+      <div class="row text-center">
+         <h1 class="services_taital">Our Services</h1>
+         <p>We're more than just momos</p>
+      </div>
+
+      <div class="row">
+         <div class="col-md-4">
+            <div class="box_main active">
+               <h3>Quality Food</h3>
+               <p>Fresh ingredients & daily preparation</p>
+            </div>
+         </div>
+
+         <div class="col-md-4">
+            <div class="box_main">
+               <h3>Private Party</h3>
+               <p>Perfect place for celebrations</p>
+            </div>
+         </div>
+
+         <div class="col-md-4">
+            <div class="box_main">
+               <h3>Catering</h3>
+               <p>Customized catering packages</p>
+            </div>
+         </div>
+      </div>
+   </div>
+</div>
+
+<!-- ================= GALLERY / TOP ITEMS ================= -->
+<div class="card text-center tab-titles-class" id="full">
+   <h1>Top Items</h1>
+   <h3>Here's our top items for today:</h3>
+
+   <div class="container">
+      <ul class="tab-titles text-center">
+         {% for i in category %}
+            <li class="tab-links {% if request.GET.category == i.id|stringformat:'s' %}active_category{% endif %}">
+               <a href="?category={{ i.id }}#full">{{ i.title }}</a>
+            </li>
+         {% endfor %}
+      </ul>
+
+      <div class="row mt-4">
+         {% for i in momo %}
+         <div class="col-md-4 menu-item">
+            <img src="{{ i.image.url }}" class="img-fluid">
+            <h5>{{ i.name }}</h5>
+            <div class="card-price">रु {{ i.price }}</div>
+         </div>
+         {% endfor %}
+      </div>
+   </div>
+</div>
+
+<!-- ================= TESTIMONIAL SECTION (NEW) ================= -->
+<!-- ================= TESTIMONIAL SECTION ================= -->
+<div class="client_section layout_padding">
+   <div class="container">
+      <div class="row text-center">
+         <div class="col-sm-12">
+            <h1 class="client_taital">TESTIMONIALS</h1>
+            <p class="client_text">
+               Here's what our customers have to say about us:
+            </p>
+         </div>
+      </div>
+   </div>
+
+   <div id="carouselExampleIndicators"
+        class="carousel slide"
+        data-bs-ride="carousel"
+        data-bs-interval="3000"
+        data-bs-wrap="true">
+
+      <!-- INDICATORS -->
+      <div class="carousel-indicators testimonial-indicators">
+         {% for i in testimonial %}
+         <button type="button"
+                 data-bs-target="#carouselExampleIndicators"
+                 data-bs-slide-to="{{ forloop.counter0 }}"
+                 class="{% if forloop.first %}active{% endif %}"
+                 aria-label="Slide {{ forloop.counter }}">
+            {{ forloop.counter }}
+         </button>
+         {% endfor %}
+      </div>
+
+      <!-- SLIDES -->
+      <div class="carousel-inner">
+         {% for i in testimonial %}
+         <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <div class="testimonial-card">
+               <h4 class="client_name_text">
+                  {{ i.name }}
+                  <span class="quick_icon">
+                     {% if i.image %}
+                     <img src="{{ i.image.url }}" alt="{{ i.name }}">
+                     {% else %}
+                     <img src="{% static 'images/client-icon.png' %}" alt="Client">
+                     {% endif %}
+                  </span>
+               </h4>
+
+               <p class="customer_text">
+                  {{ i.message }}
+               </p>
+            </div>
+         </div>
+         {% endfor %}
+      </div>
+
+   </div>
+</div>
+<!-- ================= END TESTIMONIAL ================= -->
+
+
+
+{% endblock content %}

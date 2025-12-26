@@ -1,0 +1,208 @@
+/* ==========================
+   GLOBAL
+========================== */
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f5f6fa;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ==========================
+   BACKGROUND
+========================== */
+.auth-bg {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0.65)),
+        url("../images/bg.jpg") center/cover no-repeat;
+    z-index: -1;
+}
+
+/* ==========================
+   LOGO
+========================== */
+.logo {
+    position: absolute;
+    top: 20px;
+    left: 30px;
+    z-index: 2;
+}
+
+.logo img {
+    width: 130px;
+}
+
+/* ==========================
+   LEFT CONTENT
+========================== */
+.welcome-text {
+    color: #fff;
+    font-weight: 700;
+}
+
+.welcome-sub {
+    color: #ddd;
+    margin-bottom: 25px;
+}
+
+.auth-illustration {
+    max-width: 300px;
+}
+
+/* ==========================
+   CARD
+========================== */
+.auth-card {
+    background: #fff;
+    padding: 40px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    position: relative;
+}
+
+/* Close button */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    color: #333;
+    font-size: 18px;
+}
+
+/* ==========================
+   INPUTS
+========================== */
+.auth-card input {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+    margin-bottom: 15px;
+    outline: none;
+}
+
+.auth-card input:focus {
+    border-color: #f76d37;
+    box-shadow: 0 0 0 2px rgba(247, 109, 55, 0.15);
+}
+
+/* ==========================
+   BUTTON
+========================== */
+.btn-auth {
+    width: 100%;
+    background: #f76d37;
+    color: #fff;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 10px;
+    transition: 0.3s;
+}
+
+.btn-auth:hover {
+    background: #e65b28;
+}
+
+/* ==========================
+   DIVIDER
+========================== */
+.divider {
+    text-align: center;
+    margin: 25px 0;
+    position: relative;
+}
+
+.divider span {
+    background: #fff;
+    padding: 0 15px;
+    color: #999;
+    font-size: 13px;
+}
+
+.divider::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 100%;
+    height: 1px;
+    background: #ddd;
+    z-index: -1;
+}
+
+/* ==========================
+   SOCIAL ICONS
+========================== */
+/* ==========================
+   SOCIAL LOGIN
+========================== */
+.social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 18px;
+    transition: 0.3s ease;
+}
+
+/* Individual platforms */
+.social-icons .google {
+    background: #db4437;
+}
+
+.social-icons .github {
+    background: #333;
+}
+
+.social-icons .facebook {
+    background: #1877f2;
+}
+
+/* Hover effect */
+.social-icons a:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+/* ==========================
+   SWITCH LINK
+========================== */
+.switch {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.switch a {
+    color: #f76d37;
+    font-weight: 600;
+}
+
+/* ==========================
+   FOOTER
+========================== */
+.footer-text {
+    text-align: center;
+    font-size: 13px;
+    color: #999;
+    margin-top: 20px;
+}

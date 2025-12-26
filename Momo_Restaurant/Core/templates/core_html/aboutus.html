@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}
+About Us
+{% endblock title %}
+{% block content %}
+<div class="about-banner-section d-flex align-items-center justify-content-center">
+    <div class="container text-center" data-aos="fade-up">
+        <h1 class="about-title">About <span class="highlight">MoMo Restaurant</span></h1>
+        <p class="about-subtitle">Authentic Nepali Taste • Fresh Ingredients • Warm Hospitality</p>
+    </div>
+</div>
+
+<!-- About Story Section -->
+<section class="about-story-section layout_padding">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-6" data-aos="fade-right">
+                <img src="{% static 'images/service.png' %}" class="img-fluid rounded shadow-lg" alt="Our Story">
+            </div>
+
+            <div class="col-md-6" data-aos="fade-left">
+                <h2 class="section-title">Our Story</h2>
+                <p class="section-text">
+                    At <strong>MoMo Restaurant</strong>, we believe that great food brings people together. What began as a small
+                    passion for crafting authentic Nepali momos has grown into a warm dining experience loved by many. We
+                    prepare each momo with care — using fresh ingredients, traditional spices, and recipes passed through
+                    generations.
+                </p>
+                <p class="section-text">
+                    Whether you're craving juicy steamed momos, crispy fried ones, or flavorful special platters, we bring a
+                    true taste of Nepal to your plate.
+                </p>
+                <a href="{% url 'menu' %}" class="btn explore-btn mt-3">Explore Menu</a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us Section -->
+<section class="why-choose-section layout_padding">
+    <div class="container text-center">
+        <h2 class="section-title">Why Choose Us?</h2>
+        <p class="section-subtitle">We focus on quality, taste, and customer satisfaction.</p>
+
+        <div class="row">
+            <div class="col-lg-4 col-sm-12 col-md-4">
+               <div class="box_main active">
+                  <div class="house_icon">
+                     <img src="{% static 'images/high-quality.png' %}" class="image_1">
+                     <img src="{% static 'images/quality2.png' %}" class="image_2">
+                  </div>
+                  <h3 class="decorate_text">Quality Food</h3>
+                  <p class="tation_text">
+                     We believe in using only the highest quality ingredients to create momos that are bursting with
+                     flavor.
+                     Our fillings are prepared daily with fresh, vegetables and succulent meats.
+
+                  </p>
+               </div>
+            </div>
+            <div class="col-lg-4 col-sm-12 col-md-4">
+               <div class="box_main">
+                  <div class="house_icon">
+                     <img src="{% static 'images/party.png' %}" class="image_1">
+                     <img src="{% static 'images/party2.png' %}" class="image_2">
+                  </div>
+                  <h3 class="decorate_text">Private Party</h3>
+                  <p class="tation_text">
+                     Pair your momos with our selection of dipping sauces and chutneys for an unforgettable
+                     get-together.
+                     Let us help you create a fun and flavorful feast for your next celebration!
+                  </p>
+               </div>
+            </div>
+            <div class="col-lg-4 col-sm-12 col-md-4">
+               <div class="box_main">
+                  <div class="house_icon">
+                     <img src="{% static 'images/food-cover.png' %}" class="image_1">
+                     <img src="{% static 'images/catering2.png' %}" class="image_2">
+                  </div>
+                  <h3 class="decorate_text">Catering</h3>
+                  <p class="tation_text">
+                     Make your next gathering unforgettable with our momo catering service!
+                     We offer a variety of catering packages to suit any event size and budget as per need.
+                  </p>
+               </div>
+            </div>
+         </div>
+    </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="mission-vision-section layout_padding">
+    <div class="container">
+        <div class="row align-items-center">
+
+            <div class="col-md-6" data-aos="fade-right">
+                <h2 class="section-title">Our Mission</h2>
+                <p class="section-text">To serve authentic Nepali cuisine with love and maintain the highest standards of taste and hospitality.
+                </p>
+                <h2 class="section-title mt-4">Our Vision</h2>
+                <p class="section-text">To become Nepal's most-loved momo destination for families, friends, and momo lovers worldwide.
+                </p>
+            </div>
+
+            <div class="col-md-6" data-aos="fade-left">
+                <img src="{% static 'images/cook1.jpg' %}" class="img-fluid rounded shadow" alt="Mission Vision">
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Team Section -->
+<section class="team-section layout_padding">
+    <div class="container text-center">
+        <h2 class="section-title">Meet Our Team</h2>
+        <p class="section-subtitle">Dedicated, passionate, and focused on delivering the best experience.</p>
+
+        <div class="row justify-content-center mt-4">
+            <div class="col-md-4" data-aos="zoom-in">
+                <div class="team-card p-3 shadow-sm rounded">
+                    <img src="{% static 'images/dipak.jpg' %}" class="img-fluid rounded-circle team-img mb-3" alt="Chef">
+                    <h4>Head Chef</h4>
+                    <p>Expert in Nepali cuisine with 10+ years of experience crafting authentic momos.</p>
+                </div>
+            </div>
+
+            <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+                <div class="team-card p-3 shadow-sm rounded">
+                    <img src="{% static 'images/sujan.png' %}" class="img-fluid rounded-circle team-img mb-3" alt="Manager">
+                    <h4>Restaurant Manager</h4>
+                    <p>Ensuring quality service and a warm dining experience for every customer.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+{% endblock content %}

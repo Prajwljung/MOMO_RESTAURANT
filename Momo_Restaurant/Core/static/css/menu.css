@@ -1,0 +1,160 @@
+/* ==========================
+   MENU / GALLERY SECTION
+========================== */
+
+.gallery_section {
+    padding: 80px 0;
+    background-color: #f8f9fa;
+}
+
+.gallery_taital {
+    font-size: 42px;
+    font-weight: 700;
+    text-align: center;
+    color: #2c2c2c;
+    margin-bottom: 10px;
+}
+
+.gallery_text {
+    text-align: center;
+    font-size: 16px;
+    color: #555;
+    margin-bottom: 40px;
+    line-height: 1.6;
+}
+
+/* ==========================
+   QR SECTION
+========================== */
+
+.just {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 600;
+    margin-top: 30px;
+    color: #333;
+}
+
+.qr-image {
+    text-align: center;
+    margin: 20px 0 50px;
+}
+
+.qr-image img {
+    width: 180px;
+    height: auto;
+    border: 6px solid #fff;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-radius: 12px;
+}
+
+/* ==========================
+   CATEGORY SECTION
+========================== */
+
+.gallery_section_2 {
+    margin-top: 30px;
+}
+
+.alert-light {
+    background: #ffffff;
+    border-radius: 10px;
+    font-weight: 600;
+    color: #444;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.gallery_section_2 img {
+    display: block;
+    margin: 0 auto;
+    border-radius: 15px;
+    object-fit: cover;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* ==========================
+   ITEMS CARD
+========================== */
+
+.card {
+    border: none;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+.list-group-item {
+    border: none;
+    padding: 18px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 16px;
+}
+
+.list-group-item p {
+    margin: 0;
+    font-weight: 500;
+    color: #333;
+}
+
+.list-group-item span {
+    font-weight: 600;
+    color: #f76d37;
+}
+
+/* ==========================
+   SEE MORE BUTTON
+========================== */
+
+.seemore_bt {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.seemore_bt a {
+    display: inline-block;
+    padding: 14px 40px;
+    background: #f76d37;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.seemore_bt a:hover {
+    background: #d85b2a;
+    transform: translateY(-3px);
+}
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media (max-width: 992px) {
+    .card {
+        width: 100% !important;
+    }
+
+    .gallery_section_2 img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 768px) {
+    .gallery_taital {
+        font-size: 32px;
+    }
+
+    .just {
+        font-size: 22px;
+    }
+
+    .list-group-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+}

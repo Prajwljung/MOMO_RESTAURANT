@@ -1,0 +1,67 @@
+/* ============================
+   PRIVACY & POLICY PAGE STYLE
+   ============================ */
+
+/* Page container */
+.privacy-container {
+    background: #ffffff;
+    padding: 40px 50px;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    margin-bottom: 60px;
+}
+
+/* Main heading */
+.privacy-title {
+    font-size: 40px;
+    font-weight: 800;
+    color: #333;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.privacy-title u {
+    text-decoration-thickness: 3px;
+}
+
+/* Sub-heading */
+.privacy-subtitle {
+    font-size: 20px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 20px;
+}
+
+/* Paragraph content */
+.privacy-text {
+    font-size: 18px;
+    line-height: 1.7;
+    color: #555;
+}
+
+/* Highlight color for MOMOS RESTAURANT first letter */
+.privacy-text font[color="red"] {
+    font-weight: bold;
+    font-size: 24px;
+}
+
+/* Numbering spacing */
+.privacy-text br {
+    margin-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .privacy-container {
+        padding: 25px;
+    }
+
+    .privacy-title {
+        font-size: 30px;
+    }
+
+    .privacy-text {
+        font-size: 16px;
+    }
+}
